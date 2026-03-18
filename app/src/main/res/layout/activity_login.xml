@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="loginViewModel"
+            type="com.assessment.nkart.ui.view.authentication.login.LoginViewModel" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_cross_ract"
+        android:orientation="vertical">
+
+        <include
+            android:id="@+id/btnBack"
+            layout="@layout/view_go_back"
+            app:onBackClick="@{loginViewModel.goBack}" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center_horizontal"
+                android:paddingLeft="@dimen/activity_horizontal_margin"
+                android:paddingRight="@dimen/activity_horizontal_margin"
+                android:paddingBottom="@dimen/activity_vertical_margin">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintBottom_toTopOf="@+id/container"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/image"
+                            android:layout_width="wrap_content"
+                            android:layout_height="80dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:srcCompat="@drawable/ic_splash" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="@dimen/dimen_30dp"
+                        app:cardCornerRadius="@dimen/dimen_12dp"
+                        app:cardElevation="@dimen/dimen_8dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <androidx.appcompat.widget.LinearLayoutCompat
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="@dimen/dimen_20dp"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="left"
+                                android:layout_marginBottom="@dimen/dimen_10dp"
+                                android:text="@string/login"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/dimen_30sp"
+                                android:textStyle="bold" />
+
+                            <!--            <include layout="@layout/view_edittext"/>-->
+                            <!--            <include layout="@layout/view_edittext"/>-->
+
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/dimen_8dp"
+                                android:layout_marginBottom="@dimen/dimen_8dp"
+                                app:helperTextTextColor="@color/colorPrimary"
+                                app:hintTextColor="@color/colorPrimary">
+
+                                <androidx.appcompat.widget.AppCompatEditText
+                                    android:id="@+id/txtEmail"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:background="@drawable/textfiled_red"
+                                    android:hint="Enter email address"
+                                    android:inputType="textEmailAddress"
+                                    android:maxLength="50"
+                                    android:onTextChanged="@{loginViewModel.emailTextChanged}"
+                                    android:singleLine="true"
+                                    android:text="@{loginViewModel.emailText}"
+                                    android:textSize="@dimen/dimen_14sp" />
+                            </com.google.android.material.textfield.TextInputLayout>
+
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/dimen_8dp"
+                                android:layout_marginBottom="@dimen/dimen_8dp"
+                                app:helperTextTextColor="@color/colorPrimary"
+                                app:hintTextColor="@color/black_7">
+
+                                <androidx.appcompat.widget.AppCompatEditText
+                                    android:id="@+id/txtPassword"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:background="@drawable/textfiled_red"
+                                    android:hint="Enter Password"
+                                    android:inputType="textPassword"
+                                    android:maxLength="30"
+                                    android:onTextChanged="@{loginViewModel.passwordTextChanged}"
+                                    android:singleLine="true"
+                                    android:text="@{loginViewModel.passwordText}"
+                                    android:textSize="@dimen/dimen_14sp" />
+                            </com.google.android.material.textfield.TextInputLayout>
+
+
+                            <Button
+                                android:id="@+id/btnLogin"
+                                style="@style/roundPrimaryButton"
+                                android:layout_width="match_parent"
+                                android:layout_marginTop="@dimen/dimen_32dp"
+                                android:onClick="@{ () -> loginViewModel.loginClick() }"
+                                android:text="@string/login" />
+
+
+                        </androidx.appcompat.widget.LinearLayoutCompat>
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvDontHave"
+                        style="@style/text_h4"
+                        android:layout_marginTop="@dimen/dimen_20dp"
+                        android:text="Don't have an account ?"
+                        app:layout_constraintEnd_toStartOf="@+id/tvSignUp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/container" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvSignUp"
+                        style="@style/text_h4_bold"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:onClick="@{ () -> loginViewModel.signUpClicked() }"
+                        android:text="Sign Up"
+                        android:textColor="@color/colorPrimary"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/tvDontHave"
+                        app:layout_constraintTop_toTopOf="@+id/tvDontHave" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvForgotPassword"
+                        style="@style/text_h4_bold"
+                        android:layout_marginTop="@dimen/dimen_20dp"
+                        android:onClick="@{ () -> loginViewModel.forgotPasswordClicked() }"
+                        android:text="@string/forgot_password"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tvDontHave" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </ScrollView>
+    </LinearLayout>
+</layout>

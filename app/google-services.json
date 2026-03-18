@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "217788257882",
+    "project_id": "nkart-app",
+    "storage_bucket": "nkart-app.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:217788257882:android:495c6fbbe09a325fbd6a63",
+        "android_client_info": {
+          "package_name": "com.assessment.nkart"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "217788257882-4hgptdug4abo4nn75oh2ecrfhamn0r80.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBlkOA-WbxxDXifUCsPt0BTG7wW8_peRg0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "217788257882-4hgptdug4abo4nn75oh2ecrfhamn0r80.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

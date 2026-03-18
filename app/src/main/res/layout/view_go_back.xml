@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="onBackClick"
+            type="kotlin.jvm.functions.Function0&lt;kotlin.Unit&gt;" />
+
+    </data>
+
+    <LinearLayout
+        android:id="@+id/goBackButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:clickable="true"
+        android:focusable="true"
+        android:onClick="@{() -> onBackClick.invoke()}"
+        android:orientation="horizontal"
+        android:padding="@dimen/dimen_12dp">
+
+        <ImageView
+            android:layout_width="@dimen/dimen_24dp"
+            android:layout_height="@dimen/dimen_24dp"
+            android:src="@drawable/ic_arrow_back_white"
+            app:tint="@color/white" />
+
+        <TextView
+            style="@style/text_h4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/dimen_12dp"
+            android:text="@string/back"
+            android:textColor="@color/white" />
+
+    </LinearLayout>
+</layout>

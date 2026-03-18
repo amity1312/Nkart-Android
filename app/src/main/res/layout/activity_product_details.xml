@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="viewModel"
+            type="com.assessment.nkart.ui.view.pdp.ProductDetailsViewModel" />
+    </data>
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/black_d"
+        android:orientation="vertical">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/appbarLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/colorPrimary"
+            android:elevation="1px"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <include
+                android:id="@+id/toolbar"
+                layout="@layout/view_toolbar"
+                android:elevation="1px"
+                app:layout_scrollFlags="enterAlways|scroll" />
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:id="@+id/imgProduct"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_pdp_detail_image_height"
+                    android:padding="@dimen/dimen_30dp"
+                    android:src="@drawable/sofa"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <androidx.viewpager.widget.ViewPager
+                    android:id="@+id/imgViewPager"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dimen_pdp_detail_image_height"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <com.afollestad.viewpagerdots.DotsIndicator
+                    android:id="@+id/dotIndicator"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/dimen_16dp"
+                    android:layout_gravity="center"
+                    android:layout_marginBottom="@dimen/dimen_16dp"
+                    android:background="#00ff00"
+                    app:dot_drawable="@color/colorPrimary"
+                    app:dot_drawable_unselected="@color/black_9"
+                    app:dot_height="@dimen/dimen_4dp"
+                    app:dot_width="@dimen/dimen_4dp"
+                    app:layout_constraintBottom_toBottomOf="@+id/imgProduct"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <LinearLayout
+                    android:id="@+id/linearLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_top_round"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="@dimen/dimen_16dp"
+                    android:paddingBottom="@dimen/dimen_20dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/imgProduct">
+
+                    <TextView
+                        android:id="@+id/tvDiscount"
+                        style="@style/text_h5"
+                        android:layout_marginTop="@dimen/dimen_10dp"
+                        android:background="@drawable/background_red_round"
+                        android:padding="@dimen/dimen_2dp"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"
+                        android:text="71% OFF"
+                        android:textColor="@color/white" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/dimen_8dp"
+                        android:background="@drawable/bg_top_round"
+                        android:gravity="bottom"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvPrice"
+                            style="@style/text_h1_bold"
+                            android:text="Rs. 12299" />
+
+                        <TextView
+                            android:id="@+id/tvSavePrice"
+                            style="@style/text_h5_bold"
+                            android:layout_marginStart="@dimen/dimen_16dp"
+                            android:text="Save Rs. 12299"
+                            android:textColor="@color/red" />
+                    </LinearLayout>
+
+                    <com.assessment.nkart.ui.common.StrikeTextView
+                        android:id="@+id/tvMrp"
+                        style="@style/text_h5"
+                        android:text="@string/strike_mrp"
+                        android:textColor="@color/black_9"
+                        tools:text="@string/strike_mrp" />
+
+                    <TextView
+                        android:id="@+id/tvCategory"
+                        style="@style/text_h5"
+                        android:layout_marginTop="@dimen/dimen_20dp"
+                        android:text="category" />
+
+                    <TextView
+                        android:id="@+id/tvTitle"
+                        style="@style/text_h3_bold"
+                        android:layout_marginTop="@dimen/dimen_8dp"
+                        android:text="Teal Basics by Chumbak Jasper Fabric 6 Seater Sofa" />
+
+                    <LinearLayout
+                        android:id="@+id/rattingContainer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/dimen_8dp"
+                        android:orientation="horizontal">
+
+                        <RatingBar
+                            style="@style/rattingBar"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:numStars="5"
+                            android:progressTint="@color/colorPrimary"
+                            android:rating="3" />
+
+                        <RatingBar
+                            style="@style/rattingBar"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:numStars="5"
+                            android:progressTint="@color/colorPrimary"
+                            android:rating="3" />
+
+                        <RatingBar
+                            style="@style/rattingBar"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:numStars="5"
+                            android:progressTint="@color/colorPrimary"
+                            android:rating="3" />
+
+                        <RatingBar
+                            style="@style/rattingBar"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:numStars="5"
+                            android:progressTint="@color/colorPrimary"
+                            android:rating="3" />
+
+                        <RatingBar
+                            style="@style/rattingBar"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:numStars="5"
+                            android:progressTint="@color/colorPrimary"
+                            android:rating="3" />
+                    </LinearLayout>
+
+
+                    <LinearLayout
+                        android:id="@+id/colorContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/dimen_8dp"
+                        android:orientation="vertical">
+
+                        <View style="@style/saperator_gray" />
+
+                        <TextView
+                            style="@style/text_h4"
+                            android:layout_marginTop="@dimen/dimen_8dp"
+                            android:text="Color" />
+
+                        <com.google.android.flexbox.FlexboxLayout
+                            android:id="@+id/colorParent"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:flexWrap="wrap">
+
+                            <include layout="@layout/view_color" />
+
+                            <include layout="@layout/view_color" />
+
+                            <include layout="@layout/view_color" />
+
+
+                        </com.google.android.flexbox.FlexboxLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/sizeContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/dimen_8dp"
+                        android:orientation="vertical">
+
+                        <View style="@style/saperator_gray" />
+
+                        <TextView
+                            style="@style/text_h4"
+                            android:layout_marginTop="@dimen/dimen_8dp"
+                            android:text="Size" />
+
+                        <com.google.android.flexbox.FlexboxLayout
+                            android:id="@+id/sizeParent"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:flexWrap="wrap">
+
+                            <include layout="@layout/view_size" />
+
+                            <include layout="@layout/view_size" />
+
+                            <include layout="@layout/view_size" />
+
+                            <include layout="@layout/view_size" />
+
+                        </com.google.android.flexbox.FlexboxLayout>
+
+                    </LinearLayout>
+
+
+                    <View
+                        style="@style/saperator_gray"
+                        android:layout_marginTop="@dimen/dimen_8dp" />
+
+                    <TextView
+                        style="@style/text_h4_bold"
+                        android:layout_marginTop="@dimen/dimen_16dp"
+                        android:layout_marginBottom="@dimen/dimen_4dp"
+                        android:text="Product Description:" />
+
+                    <TextView
+                        android:id="@+id/tvDescription"
+                        style="@style/text_h5"
+                        android:text="Do up your space with our comfy 6 seater L shape lounging couch. Available in original Chumbak designs, our couch is handcrafted in Acacia wood. Upholstered in Shaneel with vibrant motifs and prints. Perfect pick to brighten up your living room or any other space in your home." />
+
+                    <LinearLayout
+                        android:id="@+id/btnAddToCart"
+                        style="@style/roundPrimaryButton"
+                        android:layout_width="match_parent"
+                        android:layout_marginTop="@dimen/dimen_20dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:onClick="@{ (v) -> viewModel.addToCart(v) }"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="@dimen/dimen_20dp"
+                            android:layout_height="@dimen/dimen_20dp"
+                            android:src="@drawable/ic_cart_filled" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="@dimen/dimen_10dp"
+                            android:clickable="false"
+                            android:textAllCaps="true"
+                            android:background="@color/transparent"
+                            android:text="@string/add_to_cart" />
+                    </LinearLayout>
+                </LinearLayout>
+
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/btnWishlist"
+                    android:layout_width="@dimen/dimen_40dp"
+                    android:layout_height="@dimen/dimen_40dp"
+                    android:layout_marginTop="@dimen/dimen_10dp"
+                    android:layout_marginEnd="@dimen/dimen_10dp"
+                    app:cardCornerRadius="@dimen/dimen_20dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/imgProduct">
+
+                    <ImageView
+                        android:id="@+id/imgWishlist"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:padding="@dimen/dimen_8dp"
+                        android:onClick="@{ (v) -> viewModel.wishlist(v) }"
+                        android:src="@drawable/ic_heart_filled"
+                        app:tint="@color/colorPrimary" />
+                </androidx.cardview.widget.CardView>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.core.widget.NestedScrollView>
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</layout>
